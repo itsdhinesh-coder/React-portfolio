@@ -1,0 +1,245 @@
+/* ------------------------------
+   Responsive CSS for Dhinesh C Portfolio
+   Replace App.css with this file
+   ------------------------------ */
+
+/* ---------- Variables & Reset ---------- */
+:root{
+  --bg: #c1daed;            /* page background */
+  --card-bg: #565555;       /* dark card bg */
+  --accent: steelblue;      /* accent color */
+  --text-on-dark: #f5f5f6;  /* light text on dark bg */
+  --muted: #3a3a3a;
+  --max-width: 1200px;
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --gap: 1rem;
+  --container-padding: 1.25rem;
+}
+
+/* gentle reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: #222;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* layout container center */
+.app-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* ---------- Global utilities ---------- */
+.u-center { text-align: center; }
+.img-fluid { max-width: 100%; height: auto; display: block; }
+
+/* focus outline for accessibility */
+:focus {
+  outline: 3px solid rgba(70,130,180,0.25);
+  outline-offset: 2px;
+}
+
+/* ---------- Navigation placeholder (if needed) ---------- */
+.nav-cont {
+  background-color: rgb(53,52,52);
+  color: var(--text-on-dark);
+  width: 100%;
+}
+
+/* ---------- Home container ---------- */
+.home-cont {
+  min-height: 100vh;
+  display: block;
+  background: var(--bg);
+}
+
+/* ---------- Page 1 (hero + intro) ---------- */
+.page-1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem 0;
+}
+
+/* left column — cards & imagery */
+.pg-1-sec-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* shared card style */
+.card-dark {
+  background: var(--card-bg);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* inside first card: laptop + text container */
+.pg-1-sec-1-cd {
+  justify-content: center;
+}
+
+/* limit the left card inner width so text doesn't stretch too wide */
+.pg-1-sec-1-cd-2,
+.pg-1-sec-1-ds-1 {
+  max-width: 520px;
+}
+
+/* image styles */
+.lap-pic,
+.pad-pic {
+  width: min(260px, 40%);
+  max-width: 260px;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* right column — hero intro */
+.pg-1-sec-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  justify-content: center;
+}
+
+/* intro header area */
+.pg-1-sec-2-int {
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+/* hero area with name, title and portrait */
+.pg-1-sec-2-hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+/* hero left text */
+.pg-1-sec-2-hero-1 h3 { margin: 0; font-weight: 500; font-size: 1rem; color: var(--muted); }
+.pg-1-sec-2-hero-1 h1 { margin: 0.25rem 0; font-size: 2rem; letter-spacing: 0.5px; }
+.pg-1-sec-2-hero-1 h2 { margin: 0; font-size: 1.05rem; color: var(--muted); font-weight: 500; }
+
+/* hero portrait */
+.hero {
+  width: clamp(140px, 22vw, 260px);
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  object-fit: cover;
+}
+
+/* ---------- Page 2 (technologies & What I Can Do) ---------- */
+.page-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem 0 4rem;
+  align-items: start;
+}
+
+/* left column — techs + CTA */
+.pg-2-sec-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: stretch;
+  padding-right: 1rem;
+}
+
+/* Techs card */
+.pg-2-sec-1-tls {
+  background: white;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* headings */
+.pg-2-sec-1-tls h2 {
+  padding: 0.35rem 0.6rem;
+  display: inline-block;
+  background: var(--accent);
+  color: var(--text-on-dark);
+  border-radius: 10px;
+  box-shadow: 4px 4px 8px rgba(0,0,0,0.12);
+  margin: 0;
+}
+
+/* small section headers */
+.pg-2-sec-1-tls h3 {
+  margin: 0.65rem 0 0.25rem;
+  font-size: 0.95rem;
+  text-decoration: underline;
+}
+
+/* icon row */
+.pg2-icon {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.pg2-icon svg {
+  width: clamp(36px, 6.5vw, 48px);
+  height: auto;
+  display: block;
+}
+
+/* CTA / hand image */
+.pg-2-sec-1-cnt {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+.pg-2-sec-1-cnt h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.hand {
+  width: min(160px, 28%);
+  max-width: 200px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 200ms ease;
+}
+.hand:active,
+.hand:focus { transform: scale(0.98); outline: none; }
+
+/* right column — What I Can Do card */
+.pg-2-sec-2 {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow:
+}
